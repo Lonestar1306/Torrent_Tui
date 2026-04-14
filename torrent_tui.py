@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""
-Torrent TUI Search - Strumento potenziato con molteplici indexer.
-Ispirato a FMHY e ai search plugin di qBittorrent.
-Richiede: pip install textual aiohttp beautifulsoup4 rich
-"""
 
 import asyncio
 import aiohttp
@@ -75,7 +70,7 @@ def detect_language(title: str) -> int:
 # --- NUOVI SCRAPERS (Basati su API e sorgenti FMHY) ---
 
 async def search_solidtorrents(query: str, session: aiohttp.ClientSession) -> list[TorrentResult]:
-    """Cerca utilizzando l'eccellente API DHT di SolidTorrents."""
+    """Cerca utilizzando API DHT di SolidTorrents."""
     url = f"https://solidtorrents.to/api/v1/search?q={urllib.parse.quote(query)}&category=all&sort=seeders"
     results = []
     try:
@@ -96,7 +91,7 @@ async def search_solidtorrents(query: str, session: aiohttp.ClientSession) -> li
     return results
 
 async def search_torrentscsv(query: str, session: aiohttp.ClientSession) -> list[TorrentResult]:
-    """Interroga il database pubblico Torrents-CSV (velocissimo)."""
+    """Interroga il database pubblico Torrents-CSV"""
     url = f"https://torrents-csv.com/service/search?q={urllib.parse.quote(query)}&size=30"
     results = []
     try:
@@ -120,7 +115,7 @@ async def search_torrentscsv(query: str, session: aiohttp.ClientSession) -> list
     return results
 
 async def search_eztv(query: str, session: aiohttp.ClientSession) -> list[TorrentResult]:
-    """Ottimo per le Serie TV, raschia i risultati diretti di EZTV."""
+    
     url = f"https://eztvx.to/search/{urllib.parse.quote(query)}"
     results = []
     try:
